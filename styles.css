@@ -76,6 +76,16 @@ h3{font-size:1.1rem}
 .plan li{padding:8px 0 8px 26px;position:relative}
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 
+/* Reseñas */
+.rv-score{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-bottom:4px}
+.rv-num{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;font-weight:800;color:var(--gold);line-height:1}
+.rv-stars{--rv:100%;font-size:1.6rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--gold) var(--rv),#444 var(--rv));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 28px;text-align:left}
+.rv-list:empty{display:none}
+.rv-card{background:var(--card);border-radius:20px;padding:22px}
+.rv-card blockquote{font-size:1.02rem}
+.rv-card figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
+
 /* Equipo */
 .team-grid{grid-template-columns:1fr 1fr;gap:14px}
 .team-card{background:var(--card);padding:18px;border-radius:20px;text-align:center}

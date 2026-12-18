@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Level's Barber – Barbería en General Roca</title>
-<meta name="description" content="Level's Barber, barbería en San Martín 119, General Roca. Cortes, barba, mechas, color y skin care. Reservá tu turno online, de lunes a sábado de 11 a 21 hs.">
+<meta name="description" content="Level's Barber, barbería en San Martín 119, General Roca. Cortes, barba, mechas, color y skin care. Reservá tu turno online, de lunes a sábado de 10 a 21 hs.">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Level's Barber – Barbería en General Roca">
@@ -33,7 +33,7 @@
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "11:00",
+    "opens": "10:00",
     "closes": "21:00"
   }]
 }
@@ -50,6 +50,7 @@
     <nav id="menu" class="mobile-menu" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#galeria">Galería</a>
+      <a href="#resenas" id="navResenas" hidden>Reseñas</a>
       <a href="#members">Members</a>
       <a href="#equipo">Equipo</a>
       <a href="#ubicacion">Ubicación</a>
@@ -104,6 +105,16 @@
   </div>
 </section>
 
+<section id="resenas" class="section" hidden>
+  <div class="container narrow center">
+    <h2>Lo que dicen en Google</h2>
+    <p class="rv-score"><span class="rv-num" id="rvScore"></span><span class="rv-stars" id="rvStars" role="img" aria-label="">★★★★★</span></p>
+    <p class="muted" id="rvCount"></p>
+    <div class="rv-list" id="rvList"></div>
+    <a class="btn btn-ghost" id="rvLink" hidden target="_blank" rel="noopener">Ver todas las reseñas</a>
+  </div>
+</section>
+
 <section id="members" class="section">
   <div class="container split">
     <img class="members-img" src="./assets/members.jpg.jpeg" alt="Clientes Level's Members" loading="lazy">
@@ -145,7 +156,7 @@
         <h3>San Martín 119</h3>
         <p>General Roca, Río Negro</p>
         <table class="hours" aria-label="Horarios">
-          <tr><th scope="row">Lunes a sábado</th><td>11 a 21 hs</td></tr>
+          <tr><th scope="row">Lunes a sábado</th><td>10 a 21 hs</td></tr>
           <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
         </table>
         <div class="loc-actions">
@@ -169,7 +180,7 @@
 <footer class="footer">
   <div class="container foot">
     <p><strong>Level's Barber</strong> · San Martín 119, General Roca</p>
-    <p>Lunes a sábado de 11 a 21 hs</p>
+    <p>Lunes a sábado de 10 a 21 hs</p>
     <p><a id="igLink" hidden target="_blank" rel="noopener">Instagram</a></p>
     <p class="small">Al reservar guardamos tu nombre y WhatsApp solo para gestionar tu turno.</p>
   </div>

@@ -298,3 +298,74 @@ const CONFIG = {
   lightWords();
   window.addEventListener("load", measure);
 })();
+
+/* ===== Galería con zoom ===== */
+(() => {
+  const items = [...document.querySelectorAll(".g-item")];
+  const box = document.getElementById("lightbox");
+  if (!items.length || !box) return;
+  const img = document.getElementById("lbImg"), fig = box.querySelector(".lb-fig"), count = document.getElementById("lbCount");
+  let i = 0, zoom = false, last = null, sx = 0, sy = 0;
+
+  const show = (n) => {
+    i = (n + items.length) % items.length;
+    setZoom(false);
+    img.src = items[i].dataset.full;
+    img.alt = items[i].querySelector("img").alt;
+    count.textContent = `${i + 1} / ${items.length}`;
+  };
+  const setZoom = (on, x = 50, y = 50) => {
+    zoom = on;
+    fig.classList.toggle("zoomed", on);
+    img.style.transformOrigin = `${x}% ${y}%`;
+    img.style.transform = on ? "scale(2.2)" : "";
+  };
+  const open = (n) => {
+    last = document.activeElement;
+    box.hidden = false; document.body.classList.add("lb-lock");
+    show(n);
+    requestAnimationFrame(() => box.classList.add("open"));
+    box.querySelector(".lb-close").focus();
+  };
+  const close = () => {
+    box.classList.remove("open"); document.body.classList.remove("lb-lock");
+    setTimeout(() => { box.hidden = true; img.removeAttribute("src"); }, 250);
+    if (last) last.focus();
+  };
+
+  items.forEach((b, n) => b.addEventListener("click", () => open(n)));
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".lb-next").addEventListener("click", () => show(i + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+
+  img.addEventListener("click", (e) => {
+    const r = img.getBoundingClientRect();
+    setZoom(!zoom, ((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+  });
+  img.addEventListener("pointermove", (e) => {
+    if (!zoom || e.pointerType !== "mouse") return;
+    const r = fig.getBoundingClientRect();
+    img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  });
+
+  /* táctil: con zoom, arrastrar mueve la foto; sin zoom, deslizar cambia de foto */
+  fig.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  fig.addEventListener("touchmove", (e) => {
+    if (!zoom) return;
+    const r = fig.getBoundingClientRect(), t = e.touches[0];
+    img.style.transformOrigin = `${Math.min(100, Math.max(0, ((t.clientX - r.left) / r.width) * 100))}% ${Math.min(100, Math.max(0, ((t.clientY - r.top) / r.height) * 100))}%`;
+  }, { passive: true });
+  fig.addEventListener("touchend", (e) => {
+    if (zoom) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") show(i + 1);
+    else if (e.key === "ArrowLeft") show(i - 1);
+  });
+})();

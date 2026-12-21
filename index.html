@@ -113,10 +113,15 @@
     <p class="kicker" data-reveal>RESULTADOS REALES</p>
     <h2 data-reveal>Lo que sale de cada silla</h2>
     <div class="gallery" data-reveal>
-      <img src="./assets/3gallery.png" alt="Trabajo realizado en Level's Barber, imagen 1" loading="lazy">
-      <img src="./assets/4gallery-1.jpeg" alt="Trabajo realizado en Level's Barber, imagen 2" loading="lazy">
-      <img src="./assets/5gallery-2.jpg.jpeg" alt="Trabajo realizado en Level's Barber, imagen 3" loading="lazy">
+      <button class="g-item" type="button" data-full="./assets/cortes/01.webp" aria-label="Ver corte 1 en grande"><img src="./assets/cortes/01-s.webp" alt="Corte realizado en Level's Barber, foto 1" loading="lazy" width="480" height="640"></button>
+      <button class="g-item" type="button" data-full="./assets/cortes/02.webp" aria-label="Ver corte 2 en grande"><img src="./assets/cortes/02-s.webp" alt="Corte realizado en Level's Barber, foto 2" loading="lazy" width="480" height="640"></button>
+      <button class="g-item" type="button" data-full="./assets/cortes/03.webp" aria-label="Ver corte 3 en grande"><img src="./assets/cortes/03-s.webp" alt="Corte realizado en Level's Barber, foto 3" loading="lazy" width="480" height="640"></button>
+      <button class="g-item" type="button" data-full="./assets/cortes/04.webp" aria-label="Ver corte 4 en grande"><img src="./assets/cortes/04-s.webp" alt="Corte realizado en Level's Barber, foto 4" loading="lazy" width="480" height="640"></button>
+      <button class="g-item" type="button" data-full="./assets/cortes/05.webp" aria-label="Ver corte 5 en grande"><img src="./assets/cortes/05-s.webp" alt="Corte realizado en Level's Barber, foto 5" loading="lazy" width="480" height="640"></button>
+      <button class="g-item" type="button" data-full="./assets/cortes/06.webp" aria-label="Ver corte 6 en grande"><img src="./assets/cortes/06-s.webp" alt="Corte realizado en Level's Barber, foto 6" loading="lazy" width="480" height="640"></button>
+      <button class="g-item" type="button" data-full="./assets/cortes/07.webp" aria-label="Ver corte 7 en grande"><img src="./assets/cortes/07-s.webp" alt="Corte realizado en Level's Barber, foto 7" loading="lazy" width="480" height="640"></button>
     </div>
+    <p class="g-hint" data-reveal>Tocá una foto para verla en grande</p>
   </div>
 </section>
 
@@ -129,8 +134,8 @@
       <p class="muted">Para quienes hacen de Level's su barbería de siempre.</p>
       <p class="plan-price">$68.000 <span>por mes</span></p>
       <ul class="checks">
-        <li>Hasta 8 cortes en 30 días</li>
-        <li>Los 30 días empiezan cuando el local confirma tu pago</li>
+        <li>Hasta 8 cortes en 60 días</li>
+        <li>Los 60 días empiezan cuando el local confirma tu pago</li>
       </ul>
       <a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Suscribirme</a>
       <p class="small">Pagás por transferencia y el local confirma tu plan.</p>
@@ -190,6 +195,13 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto del corte" hidden>
+  <button class="lb-close" type="button" aria-label="Cerrar">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Foto anterior">&#8249;</button>
+  <figure class="lb-fig"><img id="lbImg" alt=""></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Foto siguiente">&#8250;</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

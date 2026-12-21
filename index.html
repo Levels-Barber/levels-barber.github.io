@@ -16,35 +16,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HairSalon",
-  "name": "Level's Barber",
-  "url": "https://levels-barber.github.io/",
-  "image": "https://levels-barber.github.io/assets/1hero.jpg.jpeg",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "San Martín 119",
-    "addressLocality": "General Roca",
-    "addressRegion": "Río Negro",
-    "addressCountry": "AR"
-  },
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "10:00",
-    "closes": "21:00"
-  }]
-}
-</script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Escenario fijo: el video del local, dibujado frame a frame según el scroll -->
+<div class="stage" aria-hidden="true">
+  <canvas id="stage"></canvas>
+  <div class="stage-shade"></div>
+  <div class="stage-grain"></div>
+</div>
+<div class="loader" id="loader" aria-hidden="true"><span>LEVEL'S</span><i id="loaderBar"></i></div>
+
 <a class="floating" id="floatingBtn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Reservar turno</a>
 
 <header class="header" id="header">
-  <div class="container nav">
+  <div class="nav">
     <a class="brand" href="#top">LEVEL'S</a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
     <nav id="menu" class="mobile-menu" aria-label="Principal">
@@ -59,45 +47,72 @@
   </div>
 </header>
 
+<nav class="rail" id="rail" aria-label="Recorrido por el local">
+  <span class="rail-line"><span id="railFill"></span></span>
+</nav>
+<p class="scroll-hint" id="scrollHint" aria-hidden="true">Deslizá para recorrer Level's</p>
+
 <main id="contenido">
-<section class="hero" id="top">
-  <div class="container hero-inner">
-    <p class="kicker">GENERAL ROCA · RÍO NEGRO</p>
-    <h1>LEVEL'S BARBER</h1>
-    <p class="lead">Tu estilo. Tu espacio. Tu nivel.</p>
-    <div class="hero-actions">
+
+<section class="ch ch--hero" id="top" data-name="La entrada" data-start="0" data-end="2.1">
+  <div class="wrap">
+    <p class="count" data-reveal>01 / 08 <i></i> La entrada</p>
+    <p class="kicker" data-reveal>GENERAL ROCA · RÍO NEGRO</p>
+    <h1 data-reveal>LEVEL'S<br>BARBER</h1>
+    <p class="lead" data-reveal>Tu estilo. Tu espacio. Tu nivel.</p>
+    <div class="actions" data-reveal>
       <a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Reservar turno</a>
       <p class="status" id="openStatus" aria-live="polite"></p>
     </div>
-    <p class="hint">Elegís servicio, barbero, día y hora en menos de un minuto.</p>
+    <p class="hint" data-reveal>Elegís servicio, barbero, día y hora en menos de un minuto.</p>
   </div>
 </section>
 
-<section id="experiencia" class="experience">
-  <div class="experience-card">
-    <h2>Experiencia Level's</h2>
-    <p>Un espacio pensado para que cada visita sea parte de tu rutina. Buena atención, ambiente cuidado y el tiempo que necesitás para verte como querés.</p>
+<section class="ch" id="experiencia" data-name="El salón" data-start="2.1" data-end="4.9">
+  <div class="wrap">
+    <p class="count" data-reveal>02 / 08 <i></i> El salón</p>
+    <p class="kicker" data-reveal>EXPERIENCIA LEVEL'S</p>
+    <p class="words" data-words>Un espacio pensado para que cada visita sea parte de tu rutina. Buena atención, ambiente cuidado y el tiempo que necesitás para verte como querés.</p>
   </div>
 </section>
 
-<section id="servicios" class="section">
-  <div class="container narrow">
-    <h2>Servicios y precios</h2>
-    <ul class="services">
-      <li><div><h3>Corte</h3><p>45 min</p></div><span class="price">$20.000</span></li>
-      <li><div><h3>Corte y barba</h3><p>45 min</p></div><span class="price">$25.000</span></li>
-      <li><div><h3>Mechas / color</h3><p>2 hs · el corte va de regalo</p></div><span class="price">$70.000</span></li>
-      <li><div><h3>Global</h3><p>2 hs · el corte va de regalo</p></div><span class="price">$80.000</span></li>
-      <li><div><h3>Skin care y lavado</h3></div><span class="price price-ask">Consultar</span></li>
-    </ul>
-    <div class="center"><a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Reservar turno</a></div>
+<section class="ch" id="servicios" data-name="Los puestos" data-start="4.9" data-end="7.1">
+  <div class="wrap">
+    <div class="card" data-reveal>
+      <p class="count">03 / 08 <i></i> Los puestos</p>
+      <p class="kicker">SERVICIOS Y PRECIOS</p>
+      <h2>Sabés lo que pagás antes de sentarte</h2>
+      <ul class="services">
+        <li><div><h3>Corte</h3><p>45 min</p></div><span class="price">$20.000</span></li>
+        <li><div><h3>Corte y barba</h3><p>45 min</p></div><span class="price">$25.000</span></li>
+        <li><div><h3>Mechas / color</h3><p>2 hs · el corte va de regalo</p></div><span class="price">$70.000</span></li>
+        <li><div><h3>Global</h3><p>2 hs · el corte va de regalo</p></div><span class="price">$80.000</span></li>
+        <li><div><h3>Skin care y lavado</h3></div><span class="price price-ask">Consultar</span></li>
+      </ul>
+      <a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Reservar turno</a>
+    </div>
   </div>
 </section>
 
-<section id="galeria" class="section">
-  <div class="container">
-    <h2>Resultados reales</h2>
-    <div class="gallery-grid">
+<section class="ch" id="resenas" data-name="La recepción" data-start="7.1" data-end="9.9" hidden>
+  <div class="wrap">
+    <div class="card" data-reveal>
+      <p class="count">04 / 08 <i></i> La recepción</p>
+      <p class="kicker">LO QUE DICEN EN GOOGLE</p>
+      <p class="rv-score"><span class="rv-num" id="rvScore"></span><span class="rv-stars" id="rvStars" role="img" aria-label="">★★★★★</span></p>
+      <p class="muted" id="rvCount"></p>
+      <div class="rv-list" id="rvList"></div>
+      <a class="btn btn-ghost" id="rvLink" hidden target="_blank" rel="noopener">Ver todas las reseñas</a>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="galeria" data-name="Los espejos" data-start="9.9" data-end="14.6">
+  <div class="wrap">
+    <p class="count" data-reveal>05 / 08 <i></i> Los espejos</p>
+    <p class="kicker" data-reveal>RESULTADOS REALES</p>
+    <h2 data-reveal>Lo que sale de cada silla</h2>
+    <div class="gallery" data-reveal>
       <img src="./assets/3gallery.png" alt="Trabajo realizado en Level's Barber, imagen 1" loading="lazy">
       <img src="./assets/4gallery-1.jpeg" alt="Trabajo realizado en Level's Barber, imagen 2" loading="lazy">
       <img src="./assets/5gallery-2.jpg.jpeg" alt="Trabajo realizado en Level's Barber, imagen 3" loading="lazy">
@@ -105,80 +120,69 @@
   </div>
 </section>
 
-<section id="resenas" class="section" hidden>
-  <div class="container narrow center">
-    <h2>Lo que dicen en Google</h2>
-    <p class="rv-score"><span class="rv-num" id="rvScore"></span><span class="rv-stars" id="rvStars" role="img" aria-label="">★★★★★</span></p>
-    <p class="muted" id="rvCount"></p>
-    <div class="rv-list" id="rvList"></div>
-    <a class="btn btn-ghost" id="rvLink" hidden target="_blank" rel="noopener">Ver todas las reseñas</a>
-  </div>
-</section>
-
-<section id="members" class="section">
-  <div class="container split">
-    <img class="members-img" src="./assets/members.jpg.jpeg" alt="Clientes Level's Members" loading="lazy">
-    <div>
-      <h2>LEVEL'S MEMBERS</h2>
+<section class="ch" id="members" data-name="Los detalles" data-start="14.6" data-end="17.1">
+  <div class="wrap">
+    <div class="card card--plan" data-reveal>
+      <p class="count">06 / 08 <i></i> Los detalles</p>
+      <p class="kicker">LEVEL'S MEMBERS</p>
+      <h2>Cortate todo el mes</h2>
       <p class="muted">Para quienes hacen de Level's su barbería de siempre.</p>
-      <div class="plan">
-        <h3>Plan mensual</h3>
-        <p class="plan-price">$68.000 <span>por mes</span></p>
-        <ul>
-          <li>Cortate todo el mes: hasta 8 cortes en 30 días</li>
-          <li>Los 30 días empiezan cuando el local confirma tu pago</li>
-        </ul>
-        <a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Suscribirme</a>
-        <p class="small">Pagás por transferencia y el local confirma tu plan.</p>
-      </div>
+      <p class="plan-price">$68.000 <span>por mes</span></p>
+      <ul class="checks">
+        <li>Hasta 8 cortes en 30 días</li>
+        <li>Los 30 días empiezan cuando el local confirma tu pago</li>
+      </ul>
+      <a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Suscribirme</a>
+      <p class="small">Pagás por transferencia y el local confirma tu plan.</p>
     </div>
   </div>
 </section>
 
-<section id="equipo" class="section">
-  <div class="container">
-    <h2>El equipo detrás de Level's</h2>
-    <div class="team-grid">
-      <div class="team-card"><div class="avatar" data-initial="F"><img src="./assets/equipo/fabricio.jpg" alt="Fabricio, barbero" loading="lazy" onerror="this.remove()"></div><h3>Fabricio</h3><span>Corte y barba</span></div>
-      <div class="team-card"><div class="avatar" data-initial="G"><img src="./assets/equipo/gonzalo.jpg" alt="Gonzalo, barbero" loading="lazy" onerror="this.remove()"></div><h3>Gonzalo</h3><span>Corte y barba</span></div>
-      <div class="team-card"><div class="avatar" data-initial="M"><img src="./assets/equipo/maxi.jpg" alt="Maxi, barbero" loading="lazy" onerror="this.remove()"></div><h3>Maxi</h3><span>Corte y barba</span></div>
-      <div class="team-card"><div class="avatar" data-initial="B"><img src="./assets/equipo/bruno.jpg" alt="Bruno, barbero" loading="lazy" onerror="this.remove()"></div><h3>Bruno</h3><span>Corte y barba</span></div>
+<section class="ch" id="equipo" data-name="El equipo" data-start="17.1" data-end="18.6">
+  <div class="wrap">
+    <p class="count" data-reveal>07 / 08 <i></i> El equipo</p>
+    <p class="kicker" data-reveal>QUIÉN TE ATIENDE</p>
+    <h2 data-reveal>El equipo detrás de Level's</h2>
+    <div class="team" data-reveal>
+      <div class="member"><div class="avatar" data-initial="F"><img src="./assets/equipo/fabricio.jpg" alt="Fabricio, barbero" loading="lazy" onerror="this.remove()"></div><h3>Fabricio</h3><span>Corte y barba</span></div>
+      <div class="member"><div class="avatar" data-initial="G"><img src="./assets/equipo/gonzalo.jpg" alt="Gonzalo, barbero" loading="lazy" onerror="this.remove()"></div><h3>Gonzalo</h3><span>Corte y barba</span></div>
+      <div class="member"><div class="avatar" data-initial="M"><img src="./assets/equipo/maxi.jpg" alt="Maxi, barbero" loading="lazy" onerror="this.remove()"></div><h3>Maxi</h3><span>Corte y barba</span></div>
+      <div class="member"><div class="avatar" data-initial="B"><img src="./assets/equipo/bruno.jpg" alt="Bruno, barbero" loading="lazy" onerror="this.remove()"></div><h3>Bruno</h3><span>Corte y barba</span></div>
     </div>
   </div>
 </section>
 
-<section id="ubicacion" class="section">
-  <div class="container">
-    <h2>Dónde estamos</h2>
-    <div class="loc">
-      <div class="loc-info">
-        <img class="facade" src="./assets/6fachada.png" alt="Fachada de Level's Barber en San Martín 119" loading="lazy">
-        <h3>San Martín 119</h3>
-        <p>General Roca, Río Negro</p>
-        <table class="hours" aria-label="Horarios">
-          <tr><th scope="row">Lunes a sábado</th><td>10 a 21 hs</td></tr>
-          <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
-        </table>
-        <div class="loc-actions">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=San+Mart%C3%ADn+119%2C+General+Roca%2C+R%C3%ADo+Negro" target="_blank" rel="noopener">Cómo llegar</a>
-          <a class="btn btn-ghost" id="waBtn" hidden target="_blank" rel="noopener">WhatsApp</a>
-        </div>
+<section class="ch ch--last" id="ubicacion" data-name="La salida" data-start="18.6" data-end="21.8">
+  <div class="wrap">
+    <div class="card card--loc" data-reveal>
+      <p class="count">08 / 08 <i></i> La salida</p>
+      <p class="kicker">DÓNDE ESTAMOS</p>
+      <h2>San Martín 119</h2>
+      <p class="muted">General Roca, Río Negro</p>
+      <table class="hours" aria-label="Horarios">
+        <tr><th scope="row">Lunes a sábado</th><td>10 a 21 hs</td></tr>
+        <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
+      </table>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=San+Mart%C3%ADn+119%2C+General+Roca%2C+R%C3%ADo+Negro" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-ghost" id="waBtn" hidden target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <iframe class="map" title="Mapa de Level's Barber" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=San+Mart%C3%ADn+119,+General+Roca,+R%C3%ADo+Negro&output=embed"></iframe>
+      <iframe class="map" title="Mapa de Level's Barber" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=San+Mart%C3%ADn+119,+General+Roca,+R%C3%ADo+Negro&amp;output=embed"></iframe>
     </div>
   </div>
 </section>
 
 <section class="finalcta" id="finalcta">
-  <div class="container center">
-    <h2>¿Listo para tu próxima visita?</h2>
-    <a class="btn" data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Reservar turno</a>
+  <div class="wrap center">
+    <p class="kicker" data-reveal>TU PRÓXIMA VISITA</p>
+    <h2 data-reveal>¿Listo para subir de nivel?</h2>
+    <a class="btn btn-lg" data-reveal data-book href="https://reservaya-3wy8.onrender.com/" target="_blank" rel="noopener">Reservar turno</a>
   </div>
 </section>
 </main>
 
 <footer class="footer">
-  <div class="container foot">
+  <div class="wrap foot">
     <p><strong>Level's Barber</strong> · San Martín 119, General Roca</p>
     <p>Lunes a sábado de 10 a 21 hs</p>
     <p><a id="igLink" hidden target="_blank" rel="noopener">Instagram</a></p>

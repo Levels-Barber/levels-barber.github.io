@@ -129,3 +129,172 @@ const CONFIG = {
 
   window.__estado = estado; /* solo para pruebas */
 })();
+
+/* ===== Recorrido a pantalla completa =====
+   El video del local (editado con ffmpeg) está cortado en frames webp, 15 por segundo:
+     assets/recorrido/m/001.webp …  vertical, para celu (720x1280)
+     assets/recorrido/d/001.webp …  horizontal, para compu (1080x675)
+   Cada capítulo (.ch) tiene data-start / data-end en segundos del video. Mientras
+   scrolleás ese capítulo, el video avanza de start a end. Se dibuja en un canvas fijo
+   que tapa toda la pantalla, con un suavizado para que el movimiento fluya. */
+(function () {
+  const FPS = 15, TOTAL = 329;
+  const canvas = document.getElementById("stage");
+  const chapters = Array.from(document.querySelectorAll(".ch"));
+  if (!canvas || !chapters.length) return;
+  const ctx = canvas.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const loader = document.getElementById("loader");
+  const loaderBar = document.getElementById("loaderBar");
+  const rail = document.getElementById("rail");
+  const fill = document.getElementById("railFill");
+  const hint = document.getElementById("scrollHint");
+  const finalCta = document.getElementById("finalcta");
+
+  let set = "", frames = [], shown = -1, smooth = 0, target = 0, zoom = 1, raf = 0, firstReady = false;
+  const pickSet = () => (window.innerWidth / window.innerHeight >= 1 ? "d" : "m");
+  const src = (s, i) => "./assets/recorrido/" + s + "/" + String(i + 1).padStart(3, "0") + ".webp";
+  const ok = (i) => frames[i] && frames[i].complete && frames[i].naturalWidth;
+
+  /* ---- carga progresiva: primero 1 de cada 8 frames de todo el video, después el resto ---- */
+  function startSet(s) {
+    if (s === set) return;
+    set = s; frames = new Array(TOTAL); shown = -1;
+    let done = 0;
+    const load = (i) => {
+      if (frames[i]) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        done++;
+        if (loaderBar) loaderBar.style.setProperty("--p", Math.min(1, done / 60).toFixed(2));
+        if (!firstReady && ok(0)) { firstReady = true; hideLoader(); }
+        if (Math.abs(i - smooth) < 10 || shown < 0) { shown = -2; paint(); }
+      };
+      img.src = src(s, i);
+      frames[i] = img;
+    };
+    load(0);
+    for (let i = 8; i < TOTAL; i += 8) load(i);
+    let next = 1;
+    const mySet = s;
+    (function rest() {
+      if (set !== mySet) return;
+      for (let n = 0; n < 12 && next < TOTAL; next++, n++) load(next);
+      if (next < TOTAL) setTimeout(rest, 40);
+    })();
+  }
+  function hideLoader() { if (loader) setTimeout(() => loader.classList.add("done"), 250); }
+  setTimeout(hideLoader, 4000); /* por si la conexión es muy lenta */
+
+  /* ---- canvas del tamaño de la pantalla ---- */
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    startSet(pickSet());
+    shown = -2; paint(); measure();
+  }
+
+  /* dibuja el frame "tapando" toda la pantalla (como background-size: cover) */
+  function paint() {
+    const want = Math.max(0, Math.min(TOTAL - 1, Math.round(smooth)));
+    let k = -1;
+    for (let d = 0; d < TOTAL && k < 0; d++) {
+      if (ok(want - d)) k = want - d; else if (ok(want + d)) k = want + d;
+    }
+    if (k < 0) return;
+    if (k === shown && !paint.force) return;
+    paint.force = false;
+    shown = k;
+    const img = frames[k], cw = canvas.width, ch = canvas.height;
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+
+  /* ---- riel de paradas, armado desde los capítulos ---- */
+  const dots = chapters.map((c, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + c.id;
+    a.innerHTML = "<span></span>";
+    a.querySelector("span").textContent = c.dataset.name || "";
+    a.setAttribute("aria-label", (i + 1) + ". " + (c.dataset.name || ""));
+    rail.appendChild(a);
+    return a;
+  });
+
+  let current = -1;
+  function measure() {
+    const y = window.scrollY, vh = window.innerHeight;
+    const vis = chapters.filter((c) => !c.hidden);
+    const tops = vis.map((c) => c.getBoundingClientRect().top + y);
+    const last = vis[vis.length - 1];
+    const end = last.getBoundingClientRect().bottom + y - vh;
+    let f = 0, idx = 0, p = 0;
+    for (let i = 0; i < vis.length; i++) {
+      const a = i === 0 ? 0 : tops[i] - vh * 0.6;
+      const b = i + 1 < vis.length ? tops[i + 1] - vh * 0.6 : end;
+      if (y < b || i === vis.length - 1) {
+        p = Math.min(1, Math.max(0, (y - a) / Math.max(1, b - a)));
+        const s0 = +vis[i].dataset.start, s1 = +vis[i].dataset.end;
+        f = (s0 + (s1 - s0) * p) * FPS;
+        idx = chapters.indexOf(vis[i]);
+        break;
+      }
+    }
+    target = Math.min(TOTAL - 1, f);
+    zoom = reduce ? 1 : 1 + 0.045 * Math.sin(p * Math.PI); /* leve acercamiento dentro de cada parada */
+    const prog = Math.min(1, Math.max(0, y / Math.max(1, end)));
+    if (fill) fill.style.transform = "scaleY(" + prog.toFixed(3) + ")";
+    if (hint) hint.style.opacity = String(Math.max(0, 1 - y / (vh * 0.35)));
+    const pastEnd = y > end + vh * 0.25;
+    rail.classList.toggle("hide", pastEnd);
+    document.body.classList.toggle("is-end", pastEnd);
+    if (idx !== current) {
+      current = idx;
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === idx)));
+    }
+    paint.force = true;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    raf = 0;
+    smooth += (target - smooth) * (reduce ? 1 : 0.16);
+    if (Math.abs(target - smooth) < 0.04) smooth = target;
+    paint();
+    if (smooth !== target) raf = requestAnimationFrame(tick);
+  }
+
+  /* ---- bloques que entran con desenfoque ---- */
+  const reveals = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((en) => en.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach((el, i) => { el.style.setProperty("--d", (i % 5) * 0.07 + "s"); io.observe(el); });
+  } else reveals.forEach((el) => el.classList.add("is-in"));
+
+  /* ---- texto que se enciende palabra por palabra ---- */
+  const wordBlocks = Array.from(document.querySelectorAll("[data-words]")).map((el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = "";
+    const spans = words.map((w) => { const s = document.createElement("span"); s.textContent = w + " "; el.appendChild(s); return s; });
+    return { el, spans };
+  });
+  function lightWords() {
+    const vh = window.innerHeight;
+    wordBlocks.forEach(({ el, spans }) => {
+      const r = el.getBoundingClientRect();
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.5)));
+      const n = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle("lit", i < n));
+    });
+  }
+
+  window.addEventListener("scroll", () => { measure(); lightWords(); }, { passive: true });
+  window.addEventListener("resize", resize);
+  resize();
+  lightWords();
+  window.addEventListener("load", measure);
+})();

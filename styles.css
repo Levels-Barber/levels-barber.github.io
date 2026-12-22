@@ -82,9 +82,11 @@ body.is-end .stage-shade{background:rgba(0,0,0,.72)}
 
 /* ---------- Capítulos ---------- */
 main{position:relative;z-index:2}
-.ch{min-height:190vh;min-height:190svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(14vh + env(safe-area-inset-bottom))}
+.ch{min-height:130vh;min-height:130svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(14vh + env(safe-area-inset-bottom))}
 .ch .wrap>*{max-width:560px}
-.ch--hero{min-height:140vh;min-height:140svh;justify-content:flex-start;padding-top:calc(100svh - 500px)}
+.ch--hero{min-height:100vh;min-height:100svh;justify-content:flex-start;padding-top:calc(100svh - 500px)}
+/* El texto de "El salón" arranca arriba para que aparezca apenas se deja la portada */
+#experiencia{justify-content:flex-start;padding-top:30vh;padding-top:30svh}
 .ch--hero h1{font-size:clamp(3.4rem,13vw,7.4rem);line-height:.9;letter-spacing:-.02em;margin-bottom:12px}
 .lead{font-size:1.25rem;margin-bottom:26px}
 .hint{margin-top:14px;font-size:.9rem;color:var(--muted)}

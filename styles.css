@@ -157,9 +157,10 @@ body.lb-lock{overflow:hidden}
 /* Equipo */
 .team{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .ch .wrap>.team{max-width:640px}
+@media(max-width:899px){.member:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}}
 .member{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .member span{color:var(--muted);font-size:.85rem}
-.avatar{position:relative;aspect-ratio:1/1;border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avatar{position:relative;aspect-ratio:4/5;border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .avatar::before{content:attr(data-initial);font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;color:var(--gold)}
 .avatar img{position:absolute;inset:0;height:100%}
 
@@ -204,8 +205,8 @@ body.lb-lock{overflow:hidden}
   .rail a span{display:block;position:absolute;right:20px;white-space:nowrap;font-size:.76rem;padding:4px 11px;border-radius:999px;background:rgba(14,13,12,.7);border:1px solid var(--line);opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s;pointer-events:none}
   .rail a[aria-current="true"] span,.rail a:hover span{opacity:1;transform:none}
   .map{height:200px}
-  .team{grid-template-columns:repeat(4,1fr)}
-  .ch .wrap>.team{max-width:760px}
+  .team{grid-template-columns:repeat(5,1fr)}
+  .ch .wrap>.team{max-width:1000px}
 }
 @media(min-width:1024px){
   .menu-toggle{display:none}

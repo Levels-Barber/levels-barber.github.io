@@ -205,8 +205,8 @@ body.lb-lock{overflow:hidden}
   .rail a span{display:block;position:absolute;right:20px;white-space:nowrap;font-size:.76rem;padding:4px 11px;border-radius:999px;background:rgba(14,13,12,.7);border:1px solid var(--line);opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s;pointer-events:none}
   .rail a[aria-current="true"] span,.rail a:hover span{opacity:1;transform:none}
   .map{height:200px}
-  .team{grid-template-columns:repeat(5,1fr)}
-  .ch .wrap>.team{max-width:1000px}
+  .team{grid-template-columns:repeat(3,1fr)}
+  .ch .wrap>.team{max-width:680px}
 }
 @media(min-width:1024px){
   .menu-toggle{display:none}
